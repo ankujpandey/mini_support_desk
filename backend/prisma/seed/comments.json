@@ -1,0 +1,18 @@
+[
+    {
+        "authorName": "Ankuj",
+        "message": "Investigating this issue."
+    },
+    {
+        "authorName": "Support Team",
+        "message": "Issue confirmed. Working on a fix."
+    },
+    {
+        "authorName": "Backend Engineer",
+        "message": "Root cause identified in database queries."
+    },
+    {
+        "authorName": "Frontend Team",
+        "message": "UI changes will be deployed soon."
+    }
+]  

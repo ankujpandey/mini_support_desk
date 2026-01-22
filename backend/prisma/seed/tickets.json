@@ -1,0 +1,62 @@
+[
+    {
+        "title": "Login page not loading",
+        "description": "Users report that the login page stays blank after refreshing the browser.",
+        "priority": "HIGH",
+        "status": "OPEN"
+    },
+    {
+        "title": "API response is slow",
+        "description": "The tickets API takes more than 5 seconds to return results.",
+        "priority": "MEDIUM",
+        "status": "IN_PROGRESS"
+    },
+    {
+        "title": "UI breaks on mobile devices",
+        "description": "Buttons overlap and layout breaks on small screen devices.",
+        "priority": "LOW",
+        "status": "OPEN"
+    },
+    {
+        "title": "Incorrect status shown",
+        "description": "Some resolved tickets are still displayed as open in the list view.",
+        "priority": "MEDIUM",
+        "status": "OPEN"
+    },
+    {
+        "title": "Unable to add comments",
+        "description": "Users are unable to add comments to existing tickets.",
+        "priority": "HIGH",
+        "status": "IN_PROGRESS"
+    },
+    {
+        "title": "Search results inaccurate",
+        "description": "Searching by keyword does not return relevant tickets.",
+        "priority": "LOW",
+        "status": "OPEN"
+    },
+    {
+        "title": "Ticket creation fails intermittently",
+        "description": "Creating a new ticket sometimes fails with a 500 error.",
+        "priority": "HIGH",
+        "status": "OPEN"
+    },
+    {
+        "title": "Pagination not working correctly",
+        "description": "Navigating to the next page shows duplicate tickets.",
+        "priority": "MEDIUM",
+        "status": "IN_PROGRESS"
+    },
+    {
+        "title": "Resolved tickets not archived",
+        "description": "Resolved tickets continue to appear in the active ticket list.",
+        "priority": "LOW",
+        "status": "RESOLVED"
+    },
+    {
+        "title": "Sorting by date is incorrect",
+        "description": "Oldest tickets appear before newer ones when sorting is applied.",
+        "priority": "MEDIUM",
+        "status": "OPEN"
+    }
+]
