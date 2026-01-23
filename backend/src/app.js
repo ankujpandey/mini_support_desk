@@ -62,6 +62,17 @@ app.get('/health', (req, res) => {
     });
 });
 
+// TO seed on rendor
+app.get('/_seed', async (req, res) => {
+    try {
+        await require('../prisma/seed/seed');
+        res.send('Seed completed');
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Seed failed');
+    }
+});
+
 // For Not existing Routs return response.
 app.use('/{*any}', (req, res) => {
     res.status(404).json({
@@ -88,17 +99,6 @@ app.use((err, req, res, next) => {
         error: 'Internal Server Error',
         message: process.env.NODE_ENV === 'development' ? err.message : 'Something went wrong',
     });
-});
-
-
-app.get('/_seed', async (req, res) => {
-    try {
-      await require('../prisma/seed/seed');
-      res.send('Seed completed');
-    } catch (err) {
-      console.error(err);
-      res.status(500).send('Seed failed');
-    }
 });
 
 
