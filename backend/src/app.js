@@ -62,16 +62,31 @@ app.get('/health', (req, res) => {
     });
 });
 
-// TO seed on rendor
-app.get('/_seed', async (req, res) => {
+// TO migrate and seed on rendor
+app.get('/_setup', async (req, res) => {
     try {
-        await require('../prisma/seed/seed');
-        res.send('Seed completed');
+      console.log('Running prisma migrate + seed');
+  
+      const { execSync } = require('child_process');
+  
+      execSync('npx prisma migrate deploy', { stdio: 'inherit' });
+      execSync('npx prisma generate', { stdio: 'inherit' });
+      execSync('npm run seed', { stdio: 'inherit' });
+  
+      res.json({
+        success: true,
+        message: 'Migrations + seed completed'
+      });
     } catch (err) {
-        console.error(err);
-        res.status(500).send('Seed failed');
+      console.error(err);
+      res.status(500).json({
+        success: false,
+        message: 'Setup failed',
+        error: err.message
+      });
     }
-});
+  });
+  
 
 // For Not existing Routs return response.
 app.use('/{*any}', (req, res) => {
