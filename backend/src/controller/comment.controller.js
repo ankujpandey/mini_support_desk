@@ -1,5 +1,5 @@
 const commentService = require('../services/comment.service');
-const { createCommentSchema } = require('../schema/comment.schema');
+const { createCommentSchema } = require('../validations/comment.schema');
 
 exports.addComment = async (req, res, next) => {
     try {

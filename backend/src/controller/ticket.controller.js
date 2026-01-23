@@ -2,7 +2,8 @@ const ticketService = require('../services/ticket.service');
 const {
     createTicketSchema,
     updateTicketSchema
-} = require('../schema/ticket.schema');
+} = require('../validations/ticket.schema');
+
 
 
 exports.createTicket = async (req, res, next) => {
@@ -11,6 +12,7 @@ exports.createTicket = async (req, res, next) => {
         const ticket = await ticketService.createTicket(payload);
         res.status(201).json(ticket);
     } catch (err) {
+        console.log("create ticket error at handler----------", err)
         next(err);
     }
 };
@@ -62,3 +64,14 @@ exports.updateTicket = async (req, res, next) => {
         next(err);
     }
 }; 
+
+exports.deleteTicket = async (req, res) => {
+    try {
+        let ticket = await ticketService.deleteTicket(req.params.id);
+        console.log("ticket----------------", ticket)
+        res.json(ticket);
+    } catch (err) {
+        console.log("error------------", err)
+        next(err)
+    }
+};

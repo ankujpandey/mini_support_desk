@@ -18,7 +18,7 @@ const options = {
             }
         ]
     },
-  apis: ['./src/routes/*.js'] // yahin se docs read honge
+  apis: ['./src/routes/*.js']
 };
 
 const swaggerSpec = swaggerJSDoc(options);

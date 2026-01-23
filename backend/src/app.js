@@ -6,6 +6,7 @@ const ticketRoutes = require('./routes/ticket.routes');
 const commentRoutes = require('./routes/comment.routes');
 const swaggerUi = require('swagger-ui-express');
 const swaggerSpec = require('./swagger');
+const { ZodError } = require('zod');
 
 
 if (process.env.NODE_ENV !== 'production') {
@@ -39,7 +40,7 @@ app.use(cors({
         }
     },
     credentials: true,
-    methods: ['GET', 'POST'],
+    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
     allowedHeaders: ['*']
 }));
 
@@ -73,6 +74,15 @@ app.use('/{*any}', (req, res) => {
  // Error handler.
 app.use((err, req, res, next) => {
     console.error(err.stack);
+
+    if (err instanceof ZodError) {
+        console.log("in error handler------------", err.issues);
+        return res.status(400).json({
+            message: 'Validation failed',
+            errors: err.issues
+        });
+    }
+
     res.status(500).json({
         success: false,
         error: 'Internal Server Error',

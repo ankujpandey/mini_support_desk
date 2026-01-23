@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { getTickets, createTicket, getTicketById, updateTicket } = require('../controller/ticket.controller');
+const { getTickets, createTicket, getTicketById, updateTicket, deleteTicket } = require('../controller/ticket.controller');
 
 /**
  * @swagger
@@ -77,5 +77,23 @@ router.get('/:id', getTicketById);
  *       200: { description: Ticket updated }
  */
 router.patch('/:id', updateTicket);
+
+/**
+ * @swagger
+ * /tickets/{id}:
+ *   delete:
+ *     tags: [Tickets]
+ *     summary: Delete ticket
+ *     parameters:
+ *       - { in: path, name: id, required: true, schema: { type: string } }
+ *     requestBody:
+ *       content:
+ *         application/json:
+ *           schema: { type: object }
+ *     responses:
+ *       200: { description: Ticket updated }
+ */
+router.delete('/:id', deleteTicket);
+
 
 module.exports = router;

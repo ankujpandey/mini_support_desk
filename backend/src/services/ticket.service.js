@@ -22,9 +22,22 @@ const getTickets = (query) => {
     return ticketRepo.findMany(query);
 };
 
+const deleteTicket = async (id) => {
+    const ticket = await ticketRepo.findById(id);
+    
+    if (!ticket) {
+        const error = new Error('Cannot update deleted ticket');
+        error.statusCode = 404;
+        throw error;
+    }
+    
+    return ticketRepo.softDeleteById(id);
+};
+
 module.exports = {
     createTicket,
     getTicketById,
     updateTicket,
-    getTickets
+    getTickets,
+    deleteTicket
 }

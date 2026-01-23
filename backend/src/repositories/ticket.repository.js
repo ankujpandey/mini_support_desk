@@ -7,12 +7,12 @@ const create = (data) => {
 };
 
 const findById = (id) => {
-    return prisma.ticket.findUnique({ where: { id } });
+    return prisma.ticket.findUnique({ where: { id, isDeleted: false } });
 };
 
 const update = (id, data) => {
     return prisma.ticket.update({
-        where: { id },
+        where: { id, isDeleted: false },
         data
     });
 };
@@ -30,8 +30,9 @@ const findMany = ({ q, status, priority, page, limit, sort }) => {
                     }
                 : {},
                 status ? { status } : {},
-                priority ? { priority } : {}
-            ]
+                priority ? { priority } : {},
+            ],
+            isDeleted: false
         },
         skip: (page - 1) * limit,
         take: limit,
@@ -41,10 +42,20 @@ const findMany = ({ q, status, priority, page, limit, sort }) => {
     });
 };
 
+const softDeleteById = (id) => {
+    return prisma.ticket.update({
+        where: { id },
+        data: {
+            isDeleted: true,
+        }
+    });
+};
+
 
 module.exports = {
     create,
     findById,
     update,
-    findMany
+    findMany,
+    softDeleteById
 }

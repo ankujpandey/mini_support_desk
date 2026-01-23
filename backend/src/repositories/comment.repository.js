@@ -10,7 +10,7 @@ const create = (data) => {
 const findByTicketId = (ticketId, { page, limit }) => {
     return prisma.comment.findMany({
         where: { ticketId },
-        orderBy: { createdAt: 'desc' },
+        orderBy: { createdAt: 'asc' },
         skip: (page - 1) * limit,
         take: limit
     });
