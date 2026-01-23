@@ -91,4 +91,15 @@ app.use((err, req, res, next) => {
 });
 
 
+app.get('/_seed', async (req, res) => {
+    try {
+      await require('../prisma/seed/seed');
+      res.send('Seed completed');
+    } catch (err) {
+      console.error(err);
+      res.status(500).send('Seed failed');
+    }
+});
+
+
 module.exports = app;
