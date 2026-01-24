@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 
 type Props = {
   onSubmit: (text: string) => void;
@@ -11,7 +11,7 @@ export default function AddCommentForm({
 }: Props) {
   const [text, setText] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!text.trim()) return;
     onSubmit(text);
