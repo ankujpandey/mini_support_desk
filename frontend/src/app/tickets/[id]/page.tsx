@@ -87,7 +87,7 @@ export default function TicketDetailPage() {
       queryClient.removeQueries({ queryKey: ["ticket", id] });
       queryClient.invalidateQueries({ queryKey: ["ticket", id] });
       //   toast.success('Ticket deleted');
-      router.push("/");
+      router.replace('/');
     },
   });
 
@@ -132,7 +132,7 @@ export default function TicketDetailPage() {
     <main className="p-8 max-w-4xl mx-auto space-y-8">
       {/* Back */}
       <button
-        onClick={() => router.back()}
+        onClick={() => router.replace('/')}
         className="text-sm text-yellow-700/80 hover:underline"
       >
         ← Back to tickets
